@@ -1,0 +1,21 @@
+services:
+  database:
+    image: postgres:18
+    container_name: amu-dorm-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: amu_dormitory
+      POSTGRES_USER: amu_app
+      POSTGRES_PASSWORD: change-this-password
+    ports:
+      - "5432:5432"
+    volumes:
+      - amu-dorm-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U amu_app -d amu_dormitory"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  amu-dorm-data:

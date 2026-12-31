@@ -1,6 +1,6 @@
 import "dotenv/config";
 import bcrypt from "bcryptjs";
-import { pool } from "../db.js";
+import { pool } from "../config/db.js";
 
 const demoPassword = process.env.DEMO_PASSWORD || "DormDemo123!";
 const accounts = [

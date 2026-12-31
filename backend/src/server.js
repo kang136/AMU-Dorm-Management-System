@@ -1,9 +1,9 @@
 import "dotenv/config";
 import app from "./app.js";
-import { pool } from "./db.js";
+import { pool } from "./config/db.js";
 
 const port = Number(process.env.PORT || 4000);
-const server = app.listen(port, () => {
+const server = app.listen(port, "0.0.0.0", () => {
   console.log(`AMU Dorm API listening at http://localhost:${port}`);
 });
 

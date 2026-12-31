@@ -1,7 +1,7 @@
 import "dotenv/config";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { pool } from "../db.js";
+import { pool } from "../config/db.js";
 
 const schemaPath = new URL("../../database/schema.sql", import.meta.url);
 const schema = await readFile(fileURLToPath(schemaPath), "utf8");

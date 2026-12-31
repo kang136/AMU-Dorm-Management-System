@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "start": "node src/server.js",
-    "dev": "node --watch src/server.js",
+    "dev": "nodemon src/server.js",
     "db:schema": "node src/scripts/applySchema.js",
     "db:seed": "node src/scripts/seedDemo.js",
     "lint": "eslint src"
@@ -22,6 +22,7 @@
     "pg": "^8.16.3"
   },
   "devDependencies": {
-    "eslint": "^9.39.1"
+    "eslint": "^9.39.1",
+    "nodemon": "^3.1.11"
   }
 }

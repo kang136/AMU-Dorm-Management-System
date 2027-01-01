@@ -1,5 +1,5 @@
 
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import {
   LayoutDashboard,
   Users,
@@ -35,7 +35,6 @@ export default function DashboardLayout({
   children,
   menuItems = []
 }) {
-  const location = useLocation();
   const [open, setOpen] = useState(false);
 
   const roleRoutes = {

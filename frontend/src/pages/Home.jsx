@@ -9,7 +9,6 @@ import {
   ShieldCheck,
   Wrench,
   BarChart3,
-  Menu
 } from "lucide-react";
 
 const features = [

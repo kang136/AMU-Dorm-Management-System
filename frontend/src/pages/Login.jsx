@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { apiRequest } from "../lib/api";
 import {
   LockKeyhole,
   Mail,
@@ -11,24 +12,24 @@ import {
 } from "lucide-react";
 
 function Login() {
-  const [role, setRole] = useState("student");
-  const [email, setEmail] = useState("");
+  const [role, setRole] = useState("auto");
+  const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
   const navigate = useNavigate();
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
+    setError("");
 
-    if (!email.trim() || !password.trim()) {
-      setError("Please enter your email and password.");
+    if (!identifier.trim() || !password) {
+      setError(role === "student" ? "Please enter your Student ID and password." : "Please enter your account identifier and password.");
       return;
     }
 
-    // Temporary demonstration navigation.
-    // Real authentication will be handled by FastAPI.
     const destinations = {
       administrator: "/admin",
       student: "/student",
@@ -36,7 +37,15 @@ function Login() {
       maintenance: "/maintenance"
     };
 
-    navigate(destinations[role]);
+    setIsLoading(true);
+    try {
+      const result = await apiRequest("/auth/login", { method: "POST", body: { identifier, password } });
+      navigate(destinations[result.user.role]);
+    } catch (loginError) {
+      setError(loginError.message);
+    } finally {
+      setIsLoading(false);
+    }
   }
 
   return (
@@ -87,27 +96,29 @@ function Login() {
           </div>
 
           <form onSubmit={handleSubmit}>
-            <label htmlFor="role">Select your role</label>
+            <label htmlFor="role">Account type (optional)</label>
             <select
               id="role"
               value={role}
               onChange={(e) => setRole(e.target.value)}
             >
+              <option value="auto">Detect automatically</option>
               <option value="student">Student</option>
               <option value="administrator">Administrator</option>
               <option value="proctor">Proctor</option>
               <option value="maintenance">Maintenance Staff</option>
             </select>
 
-            <label htmlFor="email">Email address</label>
+            <label htmlFor="identifier">{role === "student" ? "Student ID" : role === "auto" ? "Student ID, username or email" : "Username or email"}</label>
             <div className="login-input">
               <Mail size={18} />
               <input
-                id="email"
-                type="email"
-                placeholder="Enter your email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                id="identifier"
+                type="text"
+                autoComplete="username"
+                placeholder={role === "student" ? "NSR/0001/19" : role === "auto" ? "Enter your account identifier" : "Enter your username or email"}
+                value={identifier}
+                onChange={(e) => setIdentifier(e.target.value)}
               />
             </div>
 
@@ -133,8 +144,8 @@ function Login() {
 
             {error && <p className="login-error">{error}</p>}
 
-            <button type="submit" className="login-submit">
-              Sign In <span>→</span>
+            <button type="submit" className="login-submit" disabled={isLoading}>
+              {isLoading ? "Signing in..." : "Sign In"} <span>→</span>
             </button>
           </form>
 

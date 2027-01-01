@@ -1,16 +1,39 @@
-# React + Vite
+# AMU Dormitory Management System — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React and Vite frontend for the Arba Minch University dormitory management demo. The shared login routes to four role portals: Administrator, Student, Proctor, and Maintenance.
 
-Currently, two official plugins are available:
+## Run the frontend by itself
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Install Node.js (npm is included).
+2. Open a terminal in this `frontend` folder.
+3. Install dependencies:
 
-## React Compiler
+   ```bash
+   npm install
+   ```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+4. Start the development server:
 
-## Expanding the ESLint configuration
+   ```bash
+   npm run dev
+   ```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+5. Open the local URL printed by Vite, usually `http://localhost:5173`.
+
+To create a production bundle, run `npm run build`. To check source code with ESLint, run `npm run lint`.
+
+## Run with the backend
+
+For database-backed sign-in and records, follow the complete steps in [`../backend/README.md`](../backend/README.md). In short, start PostgreSQL and the API first, then enable `VITE_API_ENABLED=true` in `.env.local` and start Vite.
+
+## Connected functionality
+
+- All four roles use the shared login page. Students use their Student ID (`NSR/XXXX/YY`); the other roles use their email address.
+- The Administrator can register a student account, assign an available compatible bed, deactivate or activate the account, and reset its password.
+- Students can submit categorized complaints and track rejection reasons and maintenance completion notes.
+- Proctors can verify complaints, assign priority, reject with a reason, and monitor progress in their assigned dormitory.
+- Maintenance staff receive only proctor-verified complaints and resolve them with a completion note.
+- Dashboard records, notifications, and account changes are stored in PostgreSQL through the backend API.
+- Reports can be printed or downloaded as CSV. Settings and password changes are sent to the backend.
+
+Follow [`../backend/README.md`](../backend/README.md) to apply the database migration and start PostgreSQL and the API before Vite.

@@ -8,8 +8,7 @@ import {
   ArrowRight,
   ShieldCheck,
   Wrench,
-  BarChart3,
-  Menu
+  BarChart3
 } from "lucide-react";
 
 const features = [
@@ -210,7 +209,7 @@ function Home() {
         <div className="roles-grid">
           {[
             ["Administrator", "Controls student records, room management and final bed allocations."],
-            ["Student", "Views assigned accommodation and submits requests or complaints."],
+            ["Student", "Views assigned accommodation and submits requests or Report Issues."],
             ["Proctor", "Monitors assigned dormitories and reports student accommodation issues."],
             ["Maintenance", "Receives repair requests and updates maintenance progress."]
           ].map(([title, description]) => (
